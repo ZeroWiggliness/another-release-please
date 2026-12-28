@@ -25,11 +25,14 @@ export class ManifestProcessor {
   private commits: Commit[];
   private config: AppConfig;
   private skipChangelog: boolean;
+  private changelogCommits: Commit[];
 
-  constructor(commits: Commit[], config: AppConfig, skipChangelog = false) {
+  /** changelogCommits can limit displayed entries independently of version calculation. */
+  constructor(commits: Commit[], config: AppConfig, skipChangelog = false, changelogCommits: Commit[] = commits) {
     this.commits = commits;
     this.config = config;
     this.skipChangelog = skipChangelog;
+    this.changelogCommits = changelogCommits;
   }
 
   /**
@@ -49,7 +52,7 @@ export class ManifestProcessor {
     };
 
     if (!this.skipChangelog) {
-      const { section, fileOperation } = await this.generateChangelog(this.commits, nextMainVersion.toString());
+      const { section, fileOperation } = await this.generateChangelog(this.changelogCommits, nextMainVersion.toString());
       results.changelog = section;
       results.files.push(fileOperation);
       logger.debug('  Generated changelog section:');
