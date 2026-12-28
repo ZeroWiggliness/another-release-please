@@ -114,6 +114,49 @@ describe.each(['github', 'gitlab'])('%s real changelog release flow', name => {
   });
 
   it.each([
+    { includeChores: false, title: 'chore: update versions to v0.1.3-prerelease', mixed: false, prerelease: true, updating: false },
+    { includeChores: false, title: 'chore(deps): update deps', mixed: true, prerelease: false, updating: true },
+    { includeChores: true, title: 'chore: update deps', mixed: false, prerelease: false, updating: false },
+  ])('alwaysCreatePr respects chore changelog visibility %j', async ({ includeChores, title, mixed, prerelease, updating }) => {
+    const { provider, oldChangelog } = makeProvider(name, false, updating);
+    const [original] = await provider.getCommits();
+    provider.getCommits.mockResolvedValue([
+      { ...original, title, message: title },
+      ...(mixed ? [original] : []),
+    ]);
+    const config = await loadConfig({ prerelease, dryRun: false }, provider);
+    config.release.alwaysCreatePr = true;
+    config.release.includeChores = includeChores;
+
+    const result = await releasePr([], config);
+
+    const expected = mixed ? 'v1.3.0' : prerelease ? 'v1.2.4-prerelease' : 'v1.2.4';
+    expect(result.created).toBe(!updating);
+    expect(result.updated).toBe(updating);
+    expect(result.nextVersion).toBe(expected);
+    expect(result.manifestNextVersions).toEqual([expected.slice(1)]);
+    const body = updating ? provider.updateReleasePR.mock.calls[0][1] : provider.createReleasePR.mock.calls[0][1];
+    const operations = updating ? provider.updateReleasePR.mock.calls[0][6] : provider.createReleasePR.mock.calls[0][5];
+    expect(body).toContain(`## ${expected}`);
+    if (includeChores) {
+      expect(body).toContain('### Chores');
+      expect(body).toContain('update deps');
+    } else {
+      expect(body).not.toContain('### Chores');
+      expect(body).not.toContain('update versions');
+      expect(body).not.toContain('update deps');
+    }
+    if (mixed) {
+      expect(body).toContain('### Features');
+      expect(body).toContain('add search');
+      expect(body).toContain('### Bug Fixes');
+      expect(body).toContain('handle empty input');
+    }
+    expect(operations.find(file => file.path === 'CHANGELOG.md')!.content).toBe(`${body}\n\n${oldChangelog}`);
+    expect(JSON.parse(operations.find(file => file.path === 'package.json')!.content).version).toBe(expected.slice(1));
+  });
+
+  it.each([
     { updating: true, dryRun: false, skipPrCreation: false },
     { updating: false, dryRun: true, skipPrCreation: false },
     { updating: false, dryRun: false, skipPrCreation: true },
