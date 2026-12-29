@@ -85,7 +85,7 @@ The command returns structured JSON with:
 ## Operational Notes
 
 - If no conventional commits are found since the last release, `release-pr` returns without creating or updating a PR or MR unless `release.alwaysCreatePr` is `true`.
-- `release.alwaysCreatePr` is config-only and defaults to `false`. When enabled, chores and non-conventional commits are included, and a patch bump is used when no commit triggers a release. Feature, breaking-change, and explicit `Release-As` rules still apply. Even with no new commits, a patch release PR is created or updated and all manifest versions are updated. Dry-run and `skipPrCreation` still prevent provider writes. Other commands are unchanged.
+- `release.alwaysCreatePr` is config-only and defaults to `false`. When enabled, chores and non-conventional commits are considered for version calculation, and a patch bump is used when no commit triggers a release. Changelog entries still respect `release.includeChores`; setting it to `false` omits chores from the PR body and the new `CHANGELOG.md` section. Feature, breaking-change, and explicit `Release-As` rules still apply. Even with no new commits, a patch release PR is created or updated and all manifest versions are updated. Dry-run and `skipPrCreation` still prevent provider writes. Other commands are unchanged.
 - The generated labels are operational inputs for `release`: `arp: <version>`, `autorelease: pending`, and either `arp: release` or `arp: prerelease`.
 - The current implementation loads `draft` into config, but does not pass it to provider create or update calls yet.
 

@@ -91,7 +91,8 @@ update the release PR, including for chores, non-conventional commits, or no new
 commits. It defaults to `false` and uses a patch bump when no commit triggers a
 release; feature and breaking-change bumps still take precedence. Dry-run and
 `skipPrCreation` still prevent writes. This config-only setting affects `release-pr`,
-not `calculate-next`.
+not `calculate-next`. Changelog entries still respect `includeChores`: when it is
+`false`, chores are omitted even when `alwaysCreatePr` is enabled.
 
 **NOTE:** Do NOT run **release-pr** on non-target branches. It may pick up commits that cause it to create new PRs.
 
