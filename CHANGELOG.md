@@ -1,3 +1,16 @@
+## v0.3.0
+
+### Features
+* add workflow for publishing Docker edge image ([#44](https://github.com/ZeroWiggliness/another-release-please/issues/44)) ([6d51347](https://github.com/ZeroWiggliness/another-release-please/commit/6d513474001039d5fe3675c6a551a37fa244d30d))
+
+### Bug Fixes
+* *(deps)* bump handlebars from 4.7.9 to 4.7.10 ([#48](https://github.com/ZeroWiggliness/another-release-please/issues/48)) ([9809fa5](https://github.com/ZeroWiggliness/another-release-please/commit/9809fa5f62710d34e9c8406772926b45ca1ff21d))
+* *(deps)* bump minimatch from 10.2.5 to 11.0.27 ([#49](https://github.com/ZeroWiggliness/another-release-please/issues/49)) ([27e6c8b](https://github.com/ZeroWiggliness/another-release-please/commit/27e6c8b1d81439ac8c71f3f963b86aa5469e8cff))
+* chores included when they shouldnt ([#43](https://github.com/ZeroWiggliness/another-release-please/issues/43)) ([c2cb64b](https://github.com/ZeroWiggliness/another-release-please/commit/c2cb64b71677e9ff023aefc7e85a5c2c416022a1))
+
+---
+_Generated on 2026-12-29_
+
 ## v0.2.1
 
 ### Bug Fixes
